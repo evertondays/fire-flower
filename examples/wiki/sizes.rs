@@ -38,7 +38,7 @@ pub(crate) fn sizes(db: &Path) -> AnyResult {
         }
         if largest.len() < 20 || v.len() > largest.last().unwrap().0 {
             largest.push((v.len(), key.to_string()));
-            largest.sort_by(|a, b| b.0.cmp(&a.0));
+            largest.sort_by_key(|(size, _)| std::cmp::Reverse(*size));
             largest.truncate(20);
         }
         for (prefix, map) in [("post:", &mut watched_sizes), ("pos:", &mut watched_pos)] {

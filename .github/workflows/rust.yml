@@ -48,8 +48,10 @@ jobs:
       - name: Clippy (zero avisos)
         run: cargo clippy --all-targets -- -D warnings
 
+      # Sem os benchmarks (`--all-targets` os executaria): eles leem o corpus da
+      # Wikipédia, que não existe aqui. O clippy, acima, já os compila.
       - name: Testes (debug)
-        run: cargo test --all-targets
+        run: cargo test --lib --bins --tests --examples
 
       - name: Doctests
         run: cargo test --doc

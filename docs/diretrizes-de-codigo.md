@@ -206,5 +206,6 @@ explícita.** Refatoração deve perder zero.
   `X.Y.Z`, `X.Y` e `latest` a cada tag `vX.Y.Z`. Num PR, só compila e testa.
 - Mudou a CLI (comando novo, opção que a imagem usa): ajuste o teste do
   workflow e a seção Docker do README.
-- A versão do Rust do `Dockerfile` (`RUST_VERSION`) acompanha a usada no
-  desenvolvimento.
+- A versão do Rust do `Dockerfile` (`RUST_VERSION`) e a do workflow `rust`
+  acompanham a usada no desenvolvimento: mude as duas juntas, com os avisos
+  novos do clippy corrigidos no mesmo PR.

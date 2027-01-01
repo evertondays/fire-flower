@@ -8,8 +8,10 @@ default-members = [".", "crates/fire-flower-cli"]
 resolver = "3"
 
 [workspace.package]
-version = "0.1.0"
+version = "0.2.0"
 edition = "2024"
+license = "MIT"
+repository = "https://github.com/evertondays/fire-flower"
 
 [workspace.dependencies]
 fire-flower = { path = ".", default-features = false }
@@ -21,6 +23,8 @@ tempfile = "3"
 name = "fire-flower"
 version.workspace = true
 edition.workspace = true
+license.workspace = true
+repository.workspace = true
 description = "Motor de busca full-text embutido: Trie persistida no RocksDB"
 
 [dependencies]

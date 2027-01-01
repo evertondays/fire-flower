@@ -2,6 +2,7 @@
 name = "fire-flower-node"
 version.workspace = true
 edition.workspace = true
+license.workspace = true
 description = "Binding Node.js (napi-rs) do fire-flower"
 publish = false
 

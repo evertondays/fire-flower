@@ -666,7 +666,7 @@ checksum = "80bb028c8b4148c9ee0cca68fcd9add6044e81d3619f48577ddf13a263d047a2"
 
 [[package]]
 name = "fire-flower"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "arc-swap",
  "clap",
@@ -682,7 +682,7 @@ dependencies = [
 
 [[package]]
 name = "fire-flower-cli"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "clap",
  "fire-flower",
@@ -695,7 +695,7 @@ dependencies = [
 
 [[package]]
 name = "fire-flower-node"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "fire-flower",
  "napi",

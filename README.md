@@ -69,7 +69,7 @@ fire-flower index meu-banco documentos/
 fire-flower tui meu-banco
 ```
 
-- **Tags:** `latest` (última versão), `0.1.0` etc. (versões fixas) e `main`
+- **Tags:** `latest` (última versão), `0.2.0` etc. (versões fixas) e `main`
   (o que está na branch principal).
 - **Linux com UID diferente de 1000:** o container roda como o usuário 1000;
   para os bancos ficarem com o seu dono, acrescente
@@ -594,3 +594,7 @@ cargo test
 `crates/fire-flower-cli` (só ela depende de clap e ratatui). Na raiz,
 `cargo build --release` compila os dois, e o binário sai em
 `target/release/fire-flower`.
+
+## Licença
+
+[MIT](LICENSE). O binário inclui o RocksDB, sob a Apache-2.0.

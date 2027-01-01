@@ -9,6 +9,7 @@ use std::time::{Duration, Instant};
 use arc_swap::ArcSwap;
 use rocksdb::Cache;
 
+use crate::engine::open::file_sizes;
 use crate::{Config, Engine, Result};
 
 /// Lê um banco que outro processo grava (PHP-FPM, cluster do Node, um
@@ -46,19 +47,9 @@ struct Fingerprint(Vec<(OsString, u64)>);
 
 impl Fingerprint {
     fn of(path: &Path) -> Self {
-        let mut files: Vec<(OsString, u64)> = std::fs::read_dir(path)
-            .into_iter()
-            .flatten()
-            .flatten()
-            .filter(|e| {
-                let name = e.file_name();
-                let name = name.to_string_lossy();
-                name.ends_with(".log") || name.starts_with("MANIFEST-") || name == "CURRENT"
-            })
-            .filter_map(|e| Some((e.file_name(), e.metadata().ok()?.len())))
-            .collect();
-        files.sort_unstable();
-        Fingerprint(files)
+        Fingerprint(file_sizes(path, |name| {
+            name.ends_with(".log") || name.starts_with("MANIFEST-") || name == "CURRENT"
+        }))
     }
 }
 

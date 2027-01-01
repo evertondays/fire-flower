@@ -1,6 +1,7 @@
 //! Abrir o banco: para leitura e escrita ou só leitura, as opções do
 //! RocksDB, o formato gravado e as mensagens de erro dos casos comuns.
 
+use std::ffi::OsString;
 use std::path::Path;
 use std::sync::{Arc, Mutex};
 use std::sync::atomic::AtomicU64;
@@ -290,17 +291,21 @@ fn open_beside_writer(path: &Path, open: impl Fn() -> std::result::Result<DB, ro
 
 /// Nome e tamanho do `CURRENT` e dos `MANIFEST-*`: mudam a cada flush ou
 /// compactação do processo que grava.
-fn manifest_stamp(path: &Path) -> Vec<(std::ffi::OsString, u64)> {
+fn manifest_stamp(path: &Path) -> Vec<(OsString, u64)> {
+    file_sizes(path, |name| name == "CURRENT" || name.starts_with("MANIFEST-"))
+}
+
+/// Nome e tamanho dos arquivos da pasta que `keep` aceita, em ordem.
+pub(super) fn file_sizes(path: &Path, keep: impl Fn(&str) -> bool) -> Vec<(OsString, u64)> {
     let mut files: Vec<_> = std::fs::read_dir(path)
         .into_iter()
         .flatten()
         .flatten()
-        .filter(|e| {
-            let name = e.file_name();
-            let name = name.to_string_lossy();
-            name == "CURRENT" || name.starts_with("MANIFEST-")
-        })
-        .filter_map(|e| Some((e.file_name(), e.metadata().ok()?.len())))
+        .filter(|e| keep(&e.file_name().to_string_lossy()))
+        // Não `e.metadata()`: no Windows ele repete o que a listagem da pasta
+        // diz, e lá o tamanho de um arquivo que outro processo tem aberto fica
+        // velho até ele fechar.
+        .filter_map(|e| Some((e.file_name(), std::fs::metadata(e.path()).ok()?.len())))
         .collect();
     files.sort_unstable();
     files

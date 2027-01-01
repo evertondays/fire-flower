@@ -1,6 +1,6 @@
 {
   "name": "@fire-flower/node",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "fire-flower para Node.js, Bun e Deno: busca full-text embutida (napi-rs)",
   "main": "index.js",
   "types": "index.d.ts",
@@ -10,6 +10,6 @@
     "build": "node scripts/build.js",
     "test": "node --test test/*.test.js"
   },
-  "license": "UNLICENSED",
+  "license": "MIT",
   "private": true
 }
